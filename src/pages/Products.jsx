@@ -122,6 +122,9 @@ export default function Products() {
   // While loading we render no rows -- the "All categories" radio is
   // always available so the filter remains usable.
   const { data: categories = [], isLoading: categoriesLoading } = useCategories()
+  const visibleCategories = categories.filter(
+    (category) => category.trim().toLowerCase() !== 'festive',
+  )
 
   const activeChips = buildActiveChips(filters, update)
 
@@ -273,7 +276,7 @@ export default function Products() {
                 {categoriesLoading && categories.length === 0 ? (
                   <span className="products__cat-empty">Loading…</span>
                 ) : (
-                  categories.map((c) => {
+                  visibleCategories.map((c) => {
                     const value = c.toLowerCase()
                     const checked = filters.categories.includes(value)
                     const isFestive = value === 'festive'
