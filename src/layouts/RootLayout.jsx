@@ -598,19 +598,19 @@ export default function RootLayout() {
           Hidden on the /festival route (create + view modes) so it
           doesn't overlap the postcard studio or shared-card view.
           Replace /public/festive-diwali-text.png with your image. */}
-      {!path.startsWith('/festival') && (
+      {!path.startsWith('/') && (
         <a
           href="/products?category=festive"
           onClick={onMascotClick}
           className="global-diwali-float"
           aria-label="Festive specials"
         >
-          <img
+          {/* <img
             src="/festive-diwali-text.png"
             alt="Happy Diwali"
             loading="lazy"
             decoding="async"
-          />
+          /> */}
         </a>
       )}
     </>
